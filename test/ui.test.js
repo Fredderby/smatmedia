@@ -470,6 +470,30 @@ test('admin login uses one premium card and no blue UI accents', async (t) => {
   assert.notEqual(metrics.cardBorderColor, 'rgb(42, 59, 87)', 'card still uses navy border');
 });
 
+test('admin login is compact, logo-free, untitled, and right-positioned', async (t) => {
+  if (!browserReady) return t.skip('Chrome/Edge not found');
+  await setViewport(768);
+  await navigate('/admin/login');
+  const metrics = await evaluate(`(() => {
+    const card = document.querySelector('.login-card');
+    const shell = document.querySelector('.admin-auth');
+    return {
+      hasLogo: Boolean(document.querySelector('.login-seal, .login-brand img, .login-card img')),
+      hasAdminAccessHeading: [...document.querySelectorAll('h1, h2')].some((el) => el.textContent.trim() === 'Admin Access'),
+      hasAccessibleName: Boolean(card && (card.getAttribute('aria-label') === 'Zonal Hub Admin' || card.getAttribute('aria-labelledby'))),
+      justifyItems: shell ? getComputedStyle(shell).justifyItems : '',
+      alignItems: shell ? getComputedStyle(shell).alignItems : '',
+      overflow: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  })()`);
+  assert.equal(metrics.hasLogo, false);
+  assert.equal(metrics.hasAdminAccessHeading, false);
+  assert.equal(metrics.hasAccessibleName, true);
+  assert.equal(metrics.justifyItems, 'end');
+  assert.equal(metrics.alignItems, 'center');
+  assert.ok(metrics.overflow <= 1, `Admin login overflows by ${metrics.overflow}px`);
+});
+
 test('admin login reaches a dashboard with four tabs', async (t) => {
   if (!browserReady) return t.skip('Chrome/Edge not found');
   await setViewport(768);
