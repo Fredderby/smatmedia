@@ -4,8 +4,7 @@ services:
     image: smatmedia:local
     container_name: smatmedia-app
     restart: unless-stopped
-    env_file:
-      - .env
+    # Credentials are injected by Dokploy; no local .env is required or copied.
     environment:
       NODE_ENV: production
       PORT: "3004"
