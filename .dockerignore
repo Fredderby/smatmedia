@@ -1,0 +1,16 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+node_modules
+backups
+.superpowers
+docs
+test
+coverage
+tmp
+temp
+*.log
+*.sql
+*.sql.tmp

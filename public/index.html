@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Zonal Hub Membership — Establishment of Technical Workforce for Global Gospel Outreach. Register as Media or Interpreter for your zonal hub." />
+  <meta name="color-scheme" content="light" />
+  <title>Zonal Hub Membership · Global Gospel Outreach</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet" />
+
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#membership">Skip to form</a>
+
+  <header class="hero wrap">
+    <div class="hero-panel">
+      <div class="hero-band">
+        <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span> Establishment of Technical Workforce for Global Gospel Outreach</p>
+        <p class="hero-chip"><span class="chip-dot" aria-hidden="true"></span> Membership</p>
+      </div>
+
+      <div class="hero-body">
+        <div class="hero-brand">
+          <span class="logo-seal">
+            <img class="logo" src="/logo.jpg" width="400" height="400" alt="Global Gospel Outreach logo" />
+          </span>
+          <span class="brand-name">Global Gospel Outreach</span>
+          <span class="brand-rule" aria-hidden="true"></span>
+        </div>
+
+        <div class="hero-main">
+          <h1 id="page-title"><span class="title-line">Zonal Hub</span> <span class="title-tail">Membership</span></h1>
+          <p class="lede">
+            Join your zonal hub in <strong>Ghana</strong>, <strong>Liberia</strong>, or <strong>Sierra Leone</strong>.
+            Choose the <strong>Media</strong> or <strong>Interpreters</strong> track, complete your details, and submit.
+            Fields marked <span class="req" aria-hidden="true">*</span><span class="sr-only"> are required</span> are required.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+
+    <section class="panel" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="sr-only">Membership application</h2>
+
+      <form id="membership" novalidate>
+        <!-- Tabs -->
+        <div class="tabs">
+          <ul class="tablist" role="tablist" aria-label="Membership track">
+            <li role="presentation">
+              <button type="button" class="tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="true" tabindex="0" data-type="media">
+                <i data-lucide="clapperboard" class="tab-icon" aria-hidden="true"></i>
+                <span class="tab-no" aria-hidden="true">01</span> Media
+              </button>
+            </li>
+            <li role="presentation">
+              <button type="button" class="tab" role="tab" id="tab-interpreters" aria-controls="panel-interpreters" aria-selected="false" tabindex="-1" data-type="interpreters">
+                <i data-lucide="languages" class="tab-icon" aria-hidden="true"></i>
+                <span class="tab-no" aria-hidden="true">02</span> Interpreters
+              </button>
+            </li>
+          </ul>
+        </div>
+
+        <!-- MEDIA PANEL -->
+        <div class="tabpanel" role="tabpanel" id="panel-media" aria-labelledby="tab-media" data-type="media" tabindex="0">
+          <p class="section-title">Media <span class="hint">Video, audio, design &amp; on-air talent</span></p>
+
+          <div class="grid cols-2" data-fields>
+            <div class="field full">
+              <label for="media-name"><i data-lucide="user" class="icon" aria-hidden="true"></i>Name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="media-name" name="name" autocomplete="name" placeholder="e.g. Kwame Mensah" required maxlength="160" data-field="name" aria-describedby="media-name-err" />
+              <p class="field-error" id="media-name-err" data-error-for="name"></p>
+            </div>
+
+            <div class="field">
+              <label for="media-country"><i data-lucide="globe-2" class="icon" aria-hidden="true"></i>Country <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="media-country" name="country" required data-field="country" aria-describedby="media-country-err">
+                <option value="" disabled selected>Select your country</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Liberia">Liberia</option>
+                <option value="Sierra Leone">Sierra Leone</option>
+              </select>
+              <p class="field-error" id="media-country-err" data-error-for="country"></p>
+            </div>
+
+            <div class="field">
+              <label for="media-region"><i data-lucide="map-pin" class="icon" aria-hidden="true"></i>Region / County / Province <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="media-region" name="region" autocomplete="address-level1" placeholder="e.g. Greater Accra" required maxlength="160" data-field="region" aria-describedby="media-region-err" />
+              <p class="field-error" id="media-region-err" data-error-for="region"></p>
+            </div>
+
+            <div class="field">
+              <label for="media-city"><i data-lucide="building-2" class="icon" aria-hidden="true"></i>City <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="media-city" name="city" autocomplete="address-level2" placeholder="e.g. Accra" required maxlength="160" data-field="city" aria-describedby="media-city-err" />
+              <p class="field-error" id="media-city-err" data-error-for="city"></p>
+            </div>
+
+            <div class="field">
+              <label for="media-phone"><i data-lucide="phone" class="icon" aria-hidden="true"></i>Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="tel" id="media-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="\+[0-9\s().-]*" placeholder="+233 24 123 4567" title="Include your country code, e.g. +233 24 123 4567" required maxlength="24" data-field="phone" aria-describedby="media-phone-help media-phone-err" />
+              <p class="field-help" id="media-phone-help">Include your country code: Ghana +233 · Liberia +231 · Sierra Leone +232.</p>
+              <p class="field-error" id="media-phone-err" data-error-for="phone"></p>
+            </div>
+
+            <div class="field full">
+              <label for="media-email"><i data-lucide="mail" class="icon" aria-hidden="true"></i>Email Address <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="media-email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" data-field="email" aria-describedby="media-email-err" />
+              <p class="field-error" id="media-email-err" data-error-for="email"></p>
+            </div>
+          </div>
+
+          <fieldset class="field full" style="margin-top: var(--space-lg)" data-field="skills" aria-describedby="media-skills-err">
+            <legend><i data-lucide="sparkles" class="icon" aria-hidden="true"></i>Skills <span class="req" aria-hidden="true">*</span> <span class="req-legend">select all that applies to you</span></legend>
+            <div class="choices cols-2" id="media-skills">
+              <label class="choice"><input type="checkbox" name="skills" value="Video Editing" /><span class="label-text">Video Editing</span></label>
+              <label class="choice"><input type="checkbox" name="skills" value="Audio Editing" /><span class="label-text">Audio Editing</span></label>
+              <label class="choice"><input type="checkbox" name="skills" value="Graphic Designing" /><span class="label-text">Graphic Designing</span></label>
+              <label class="choice"><input type="checkbox" name="skills" value="On-Air Presentation" /><span class="label-text">On-Air Presentation</span></label>
+              <label class="choice"><input type="checkbox" name="skills" value="Social Media Management" /><span class="label-text">Social Media Management</span></label>
+            </div>
+            <p class="field-error" id="media-skills-err" data-error-for="skills"></p>
+          </fieldset>
+        </div>
+
+        <!-- INTERPRETERS PANEL -->
+        <div class="tabpanel" role="tabpanel" id="panel-interpreters" aria-labelledby="tab-interpreters" data-type="interpreters" tabindex="0" hidden>
+          <p class="section-title">Interpreters <span class="hint">Spoken-language interpretation</span></p>
+
+          <div class="grid cols-2" data-fields>
+            <div class="field full">
+              <label for="int-name"><i data-lucide="user" class="icon" aria-hidden="true"></i>Name <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="int-name" name="name" autocomplete="name" placeholder="e.g. Kwame Mensah" required maxlength="160" data-field="name" aria-describedby="int-name-err" />
+              <p class="field-error" id="int-name-err" data-error-for="name"></p>
+            </div>
+
+            <div class="field">
+              <label for="int-country"><i data-lucide="globe-2" class="icon" aria-hidden="true"></i>Country <span class="req" aria-hidden="true">*</span></label>
+              <select class="select" id="int-country" name="country" required data-field="country" aria-describedby="int-country-err">
+                <option value="" disabled selected>Select your country</option>
+                <option value="Ghana">Ghana</option>
+                <option value="Liberia">Liberia</option>
+                <option value="Sierra Leone">Sierra Leone</option>
+              </select>
+              <p class="field-error" id="int-country-err" data-error-for="country"></p>
+            </div>
+
+            <div class="field">
+              <label for="int-region"><i data-lucide="map-pin" class="icon" aria-hidden="true"></i>Region / County / Province <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="int-region" name="region" autocomplete="address-level1" placeholder="e.g. Montserrado" required maxlength="160" data-field="region" aria-describedby="int-region-err" />
+              <p class="field-error" id="int-region-err" data-error-for="region"></p>
+            </div>
+
+            <div class="field">
+              <label for="int-city"><i data-lucide="building-2" class="icon" aria-hidden="true"></i>City <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="text" id="int-city" name="city" autocomplete="address-level2" placeholder="e.g. Monrovia" required maxlength="160" data-field="city" aria-describedby="int-city-err" />
+              <p class="field-error" id="int-city-err" data-error-for="city"></p>
+            </div>
+
+            <div class="field">
+              <label for="int-phone"><i data-lucide="phone" class="icon" aria-hidden="true"></i>Phone Number <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="tel" id="int-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="\+[0-9\s().-]*" placeholder="+233 24 123 4567" title="Include your country code, e.g. +233 24 123 4567" required maxlength="24" data-field="phone" aria-describedby="int-phone-help int-phone-err" />
+              <p class="field-help" id="int-phone-help">Include your country code: Ghana +233 · Liberia +231 · Sierra Leone +232.</p>
+              <p class="field-error" id="int-phone-err" data-error-for="phone"></p>
+            </div>
+
+            <div class="field full">
+              <label for="int-email"><i data-lucide="mail" class="icon" aria-hidden="true"></i>Email Address <span class="req" aria-hidden="true">*</span></label>
+              <input class="input" type="email" id="int-email" name="email" autocomplete="email" placeholder="you@example.com" required maxlength="254" data-field="email" aria-describedby="int-email-err" />
+              <p class="field-error" id="int-email-err" data-error-for="email"></p>
+            </div>
+
+            <!-- LANGUAGES combobox -->
+            <div class="field full" data-field="languages">
+              <label for="lang-input"><i data-lucide="languages" class="icon" aria-hidden="true"></i>Languages <span class="req" aria-hidden="true">*</span> <span class="req-legend">select all that applies to you</span></label>
+              <div class="combo" id="lang-combo" aria-invalid="false">
+                <div class="combo-control" id="lang-control">
+                  <span id="lang-chips" style="display:contents"></span>
+                  <input type="text" class="combo-input" id="lang-input" role="combobox" aria-expanded="false" aria-controls="lang-listbox" aria-autocomplete="list" aria-activedescendant="" aria-describedby="lang-help lang-err" autocomplete="off" placeholder="Search languages…" />
+                </div>
+                <ul class="listbox" id="lang-listbox" role="listbox" aria-multiselectable="true" aria-label="Languages" hidden></ul>
+              </div>
+              <p class="field-help" id="lang-help">Local languages from Liberia, Sierra Leone &amp; Ghana, plus English &amp; French. Search, select multiple; press Enter to add a custom entry.</p>
+              <p class="combo-footer"><span id="lang-count">0 selected</span><span id="lang-always">English &amp; French available</span></p>
+              <p class="field-error" id="lang-err" data-error-for="languages"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" id="submit-btn" data-loading="false">
+            <span class="spinner" aria-hidden="true"></span>
+            <i data-lucide="send" class="btn-icon" aria-hidden="true"></i>
+            <span class="btn-label">Submit Membership</span>
+          </button>
+          <button type="reset" class="btn btn-ghost" id="reset-btn">
+            <i data-lucide="rotate-ccw" class="btn-icon" aria-hidden="true"></i>
+            Clear
+          </button>
+        </div>
+
+        <p class="status" id="form-status" role="status" aria-live="polite" data-kind=""></p>
+        <div class="status-panel" id="success-panel" role="status" aria-live="polite" hidden></div>
+      </form>
+      <p class="admin-entry"><a class="admin-link" href="/admin">Admin</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Zonal Hub Membership · Technical Workforce for Global Gospel Outreach</p>
+      <p class="req-legend">Your details are used only for hub membership.</p>
+    </div>
+  </footer>
+
+  <script src="/js/vendor/lucide.min.js"></script>
+  <script src="/js/app.js" type="module"></script>
+</body>
+</html>

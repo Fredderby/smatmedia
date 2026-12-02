@@ -1,0 +1,31 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Generated database backups
+backups/
+*.sql
+*.sql.tmp
+
+# Logs and local tooling
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/
+.cache/
+.idea/
+.vscode/
+
+# Agent/design scratch (plans/specs in docs/ are tracked)
+.superpowers/
+.hallmark/
+
+# Test/browser artifacts
+tmp/
+temp/
+*.tmp

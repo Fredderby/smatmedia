@@ -1,0 +1,22 @@
+{
+  "name": "zonal-hub-membership",
+  "version": "1.0.0",
+  "description": "Zonal Hub Membership pro form — full-stack Node/Express + MySQL (ESTABLISHMENT OF TECHNICAL WORKFORCE FOR GLOBAL GOSPEL OUTREACH)",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node src/server.js",
+    "migrate": "node src/migrate.js",
+    "backup": "node src/backup-cli.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mysql2": "^3.26.0"
+  }
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Access · Zonal Hub Membership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-auth" data-page="login">
+  <main class="login-shell">
+    <section class="login-brand" aria-labelledby="login-brand-title">
+      <span class="login-seal"><img src="/logo.jpg" width="400" height="400" alt="Global Gospel Outreach logo" /></span>
+      <p class="login-eyebrow">Global Gospel Outreach</p>
+      <h1 id="login-brand-title">Zonal Hub <span>Admin</span></h1>
+      <p class="login-copy">A private control room for membership submissions, regional insight and database backups.</p>
+      <ul class="login-points">
+        <li><i data-lucide="layout-dashboard" aria-hidden="true"></i> Live membership overview</li>
+        <li><i data-lucide="users" aria-hidden="true"></i> Media &amp; interpreter breakdowns</li>
+        <li><i data-lucide="database-backup" aria-hidden="true"></i> Downloadable SQL backups</li>
+      </ul>
+    </section>
+
+    <section class="login-card" aria-labelledby="login-title">
+      <div class="login-card-head">
+        <p class="login-kicker"><i data-lucide="lock-keyhole" aria-hidden="true"></i> Restricted access</p>
+        <h2 id="login-title">Admin Access</h2>
+        <p>Sign in with the credentials configured on this server.</p>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+        <label class="admin-label" for="admin-user">Username</label>
+        <div class="admin-input-wrap">
+          <i data-lucide="user-round" aria-hidden="true"></i>
+          <input class="admin-input" id="admin-user" name="username" type="text" autocomplete="username" required placeholder="Enter your admin username" />
+        </div>
+
+        <label class="admin-label" for="admin-password">Password</label>
+        <div class="admin-input-wrap">
+          <i data-lucide="key-round" aria-hidden="true"></i>
+          <input class="admin-input" id="admin-password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your admin password" />
+        </div>
+
+        <p class="login-error" id="admin-login-error" role="alert" hidden></p>
+
+        <button class="admin-primary login-submit" id="admin-login-btn" type="submit">
+          <i data-lucide="log-in" aria-hidden="true"></i>
+          <span>Sign in</span>
+        </button>
+      </form>
+
+      <p class="login-foot"><a href="/"><i data-lucide="arrow-left" aria-hidden="true"></i> Back to membership form</a></p>
+    </section>
+  </main>
+
+  <script src="/js/vendor/lucide.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

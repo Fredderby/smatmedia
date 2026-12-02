@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Admin Dashboard · Zonal Hub Membership</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600;650&display=swap" rel="stylesheet" />
+  <link rel="icon" href="/logo.jpg" type="image/jpeg" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin-dashboard" data-page="dashboard">
+  <a class="skip-link" href="#admin-main">Skip to dashboard</a>
+
+  <header class="admin-top">
+    <div class="admin-wrap admin-top-inner">
+      <a class="admin-brand" href="/admin" aria-label="Zonal Hub Admin home">
+        <span class="admin-brand-seal"><img src="/logo.jpg" width="400" height="400" alt="" /></span>
+        <span class="admin-brand-copy">
+          <strong>Zonal Hub</strong>
+          <span>Membership admin</span>
+        </span>
+      </a>
+      <div class="admin-top-actions">
+        <span class="signed-in">Signed in as <strong id="admin-user-label">admin</strong></span>
+        <a class="admin-quiet-link" href="/"><i data-lucide="external-link" aria-hidden="true"></i> View site</a>
+        <button class="admin-ghost" id="admin-logout-btn" type="button"><i data-lucide="log-out" aria-hidden="true"></i> Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main" id="admin-main">
+    <div class="admin-wrap">
+      <section class="admin-hero" aria-labelledby="admin-title">
+        <div>
+          <p class="admin-eyebrow"><span aria-hidden="true"></span> Control room</p>
+          <h1 id="admin-title">Membership <span>overview</span></h1>
+          <p class="admin-lede">Submissions, regional reach and workforce skills across both membership tracks.</p>
+        </div>
+        <div class="admin-hero-mark" aria-hidden="true">
+          <i data-lucide="radio-tower"></i>
+        </div>
+      </section>
+
+      <nav class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="admin-tab" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true" data-tab="overview">
+          <i data-lucide="layout-dashboard" aria-hidden="true"></i> Overview
+        </button>
+        <button class="admin-tab" role="tab" id="tab-media" aria-controls="panel-media" aria-selected="false" data-tab="media">
+          <i data-lucide="clapperboard" aria-hidden="true"></i> Media
+        </button>
+        <button class="admin-tab" role="tab" id="tab-interpreters" aria-controls="panel-interpreters" aria-selected="false" data-tab="interpreters">
+          <i data-lucide="languages" aria-hidden="true"></i> Interpreters
+        </button>
+        <button class="admin-tab" role="tab" id="tab-backups" aria-controls="panel-backups" aria-selected="false" data-tab="backups">
+          <i data-lucide="database-backup" aria-hidden="true"></i> Backups
+        </button>
+      </nav>
+
+      <section class="admin-panel" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview" data-panel="overview">
+        <div class="kpi-grid" id="overview-kpis">
+          <article class="kpi"><p>Total submissions</p><strong id="kpi-all">—</strong><span>Both forms</span></article>
+          <article class="kpi"><p>Media</p><strong id="kpi-media">—</strong><span>Media track</span></article>
+          <article class="kpi"><p>Interpreters</p><strong id="kpi-interpreters">—</strong><span>Language track</span></article>
+          <article class="kpi"><p>New · 7 days</p><strong id="kpi-week">—</strong><span>Recent growth</span></article>
+          <article class="kpi"><p>New · 30 days</p><strong id="kpi-month">—</strong><span>Monthly intake</span></article>
+          <article class="kpi"><p>Duplicate blocks</p><strong id="kpi-duplicates">—</strong><span>Protected entries</span></article>
+          <article class="kpi"><p>Countries</p><strong id="kpi-countries">—</strong><span>Represented</span></article>
+        </div>
+
+        <div class="admin-grid">
+          <article class="admin-card chart-card">
+            <header class="card-head"><div><p class="card-kicker">Last 30 days</p><h2>Submission rhythm</h2></div></header>
+            <div class="chart" id="overview-chart" aria-label="Submissions over the last 30 days"></div>
+          </article>
+          <article class="admin-card">
+            <header class="card-head"><div><p class="card-kicker">Distribution</p><h2>Countries</h2></div></header>
+            <div class="bar-list" id="overview-countries"></div>
+          </article>
+        </div>
+
+        <div class="admin-grid">
+          <article class="admin-card">
+            <header class="card-head"><div><p class="card-kicker">Latest</p><h2>Recent activity</h2></div></header>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>Name</th><th>Track</th><th>Country</th><th>City</th><th>Submitted</th></tr></thead>
+                <tbody id="overview-recent"></tbody>
+              </table>
+            </div>
+          </article>
+          <article class="admin-card">
+            <header class="card-head"><div><p class="card-kicker">Deduplication</p><h2>Recent duplicate attempts</h2></div></header>
+            <div class="table-scroll">
+              <table class="admin-table">
+                <thead><tr><th>Track</th><th>Country</th><th>When</th></tr></thead>
+                <tbody id="overview-duplicates"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-panel" id="panel-media" role="tabpanel" aria-labelledby="tab-media" data-panel="media" hidden>
+        <div class="kpi-grid kpi-grid-3">
+          <article class="kpi"><p>Total media</p><strong id="media-total">—</strong><span>Applications</span></article>
+          <article class="kpi"><p>New · 7 days</p><strong id="media-week">—</strong><span>Recent growth</span></article>
+          <article class="kpi"><p>New · 30 days</p><strong id="media-month">—</strong><span>Monthly intake</span></article>
+        </div>
+
+        <div class="admin-grid">
+          <article class="admin-card chart-card">
+            <header class="card-head"><div><p class="card-kicker">Last 30 days</p><h2>Media submissions</h2></div></header>
+            <div class="chart" id="media-chart" aria-label="Media submissions over the last 30 days"></div>
+          </article>
+          <article class="admin-card">
+            <header class="card-head"><div><p class="card-kicker">Popularity</p><h2>Skills</h2></div></header>
+            <div class="bar-list" id="media-skills"></div>
+          </article>
+        </div>
+
+        <div class="admin-grid admin-grid-3">
+          <article class="admin-card"><header class="card-head"><div><p class="card-kicker">Reach</p><h2>Countries</h2></div></header><div class="bar-list" id="media-countries"></div></article>
+          <article class="admin-card"><header class="card-head"><div><p class="card-kicker">Reach</p><h2>Regions</h2></div></header><div class="bar-list" id="media-regions"></div></article>
+          <article class="admin-card"><header class="card-head"><div><p class="card-kicker">Reach</p><h2>Cities</h2></div></header><div class="bar-list" id="media-cities"></div></article>
+        </div>
+
+        <article class="admin-card records-card">
+          <header class="card-head records-head">
+            <div><p class="card-kicker">Directory</p><h2>Media submissions</h2></div>
+            <a class="admin-primary compact" id="media-export" href="/admin/api/export/media.csv"><i data-lucide="download" aria-hidden="true"></i> Export CSV</a>
+          </header>
+          <form class="filter-bar" id="media-filter">
+            <label>Search <input type="search" name="q" placeholder="Name, email, city or region" /></label>
+            <label>Country
+              <select name="country"><option value="">All countries</option><option>Ghana</option><option>Liberia</option><option>Sierra Leone</option></select>
+            </label>
+            <label>From <input type="date" name="from" /></label>
+            <label>To <input type="date" name="to" /></label>
+            <button class="admin-primary compact" type="submit"><i data-lucide="search" aria-hidden="true"></i> Filter</button>
+          </form>
+          <p class="table-meta" id="media-meta"></p>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Country</th><th>Region</th><th>City</th><th>Phone</th><th>Email</th><th>Skills</th><th>Submitted</th></tr></thead>
+              <tbody id="media-table"></tbody>
+            </table>
+          </div>
+          <div class="pager"><button class="admin-ghost compact" id="media-prev" type="button">Previous</button><span id="media-page">Page 1</span><button class="admin-ghost compact" id="media-next" type="button">Next</button></div>
+        </article>
+      </section>
+
+      <section class="admin-panel" id="panel-interpreters" role="tabpanel" aria-labelledby="tab-interpreters" data-panel="interpreters" hidden>
+        <div class="kpi-grid kpi-grid-3">
+          <article class="kpi"><p>Total interpreters</p><strong id="interpreters-total">—</strong><span>Applications</span></article>
+          <article class="kpi"><p>New · 7 days</p><strong id="interpreters-week">—</strong><span>Recent growth</span></article>
+          <article class="kpi"><p>New · 30 days</p><strong id="interpreters-month">—</strong><span>Monthly intake</span></article>
+        </div>
+
+        <div class="admin-grid">
+          <article class="admin-card chart-card">
+            <header class="card-head"><div><p class="card-kicker">Last 30 days</p><h2>Interpreter submissions</h2></div></header>
+            <div class="chart" id="interpreters-chart" aria-label="Interpreter submissions over the last 30 days"></div>
+          </article>
+          <article class="admin-card">
+            <header class="card-head"><div><p class="card-kicker">Top 12</p><h2>Languages</h2></div></header>
+            <div class="bar-list" id="interpreters-languages"></div>
+          </article>
+        </div>
+
+        <div class="admin-grid admin-grid-3">
+          <article class="admin-card"><header class="card-head"><div><p class="card-kicker">Reach</p><h2>Countries</h2></div></header><div class="bar-list" id="interpreters-countries"></div></article>
+          <article class="admin-card"><header class="card-head"><div><p class="card-kicker">Reach</p><h2>Regions</h2></div></header><div class="bar-list" id="interpreters-regions"></div></article>
+          <article class="admin-card"><header class="card-head"><div><p class="card-kicker">Reach</p><h2>Cities</h2></div></header><div class="bar-list" id="interpreters-cities"></div></article>
+        </div>
+
+        <article class="admin-card records-card">
+          <header class="card-head records-head">
+            <div><p class="card-kicker">Directory</p><h2>Interpreter submissions</h2></div>
+            <a class="admin-primary compact" id="interpreters-export" href="/admin/api/export/interpreters.csv"><i data-lucide="download" aria-hidden="true"></i> Export CSV</a>
+          </header>
+          <form class="filter-bar" id="interpreters-filter">
+            <label>Search <input type="search" name="q" placeholder="Name, email, city or region" /></label>
+            <label>Country
+              <select name="country"><option value="">All countries</option><option>Ghana</option><option>Liberia</option><option>Sierra Leone</option></select>
+            </label>
+            <label>From <input type="date" name="from" /></label>
+            <label>To <input type="date" name="to" /></label>
+            <button class="admin-primary compact" type="submit"><i data-lucide="search" aria-hidden="true"></i> Filter</button>
+          </form>
+          <p class="table-meta" id="interpreters-meta"></p>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>Name</th><th>Country</th><th>Region</th><th>City</th><th>Phone</th><th>Email</th><th>Languages</th><th>Submitted</th></tr></thead>
+              <tbody id="interpreters-table"></tbody>
+            </table>
+          </div>
+          <div class="pager"><button class="admin-ghost compact" id="interpreters-prev" type="button">Previous</button><span id="interpreters-page">Page 1</span><button class="admin-ghost compact" id="interpreters-next" type="button">Next</button></div>
+        </article>
+      </section>
+
+      <section class="admin-panel" id="panel-backups" role="tabpanel" aria-labelledby="tab-backups" data-panel="backups" hidden>
+        <article class="admin-card">
+          <header class="card-head records-head">
+            <div>
+              <p class="card-kicker">Database safety</p>
+              <h2>SQL backups</h2>
+              <p class="card-note">Automatic daily snapshots are kept in the server backup folder. The newest 30 files are retained.</p>
+            </div>
+            <button class="admin-primary" id="backup-now" type="button"><i data-lucide="database-backup" aria-hidden="true"></i> Back up now</button>
+          </header>
+          <p class="table-meta" id="backups-status" role="status"></p>
+          <div class="table-scroll">
+            <table class="admin-table">
+              <thead><tr><th>File</th><th>Size</th><th>Created</th><th>Download</th></tr></thead>
+              <tbody id="backups-table"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <script src="/js/vendor/lucide.min.js" defer></script>
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>
