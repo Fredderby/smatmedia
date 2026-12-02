@@ -20,13 +20,17 @@ function toInt(value, fallback) {
  * @param {Record<string,string|undefined>} env
  * @returns {{
  *   db:{host:string,port:number,user:string,password:string,database:string},
- *   port:number,nodeEnv:string,
+ *   port:number,nodeEnv:string,cookieSecure:boolean,
  *   admin:{user:string,password:string},
  *   backup:{dir:string,keep:number,intervalHours:number}
  * }}
  */
 export function loadConfig(env = process.env) {
   if (env === process.env) ensureDotenv();
+  const nodeEnv = env.NODE_ENV || 'development';
+  const cookieSecure = env.COOKIE_SECURE === undefined || env.COOKIE_SECURE === ''
+    ? nodeEnv === 'production'
+    : String(env.COOKIE_SECURE).toLowerCase() === 'true';
   return {
     db: {
       host: env.DB_HOST || 'localhost',
@@ -36,7 +40,8 @@ export function loadConfig(env = process.env) {
       database: env.DB_NAME || 'smatmedia',
     },
     port: toInt(env.PORT, 3000),
-    nodeEnv: env.NODE_ENV || 'development',
+    nodeEnv,
+    cookieSecure,
     admin: {
       user: env.ADMIN_USER || '',
       password: env.ADMIN_PASSWORD || '',

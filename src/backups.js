@@ -4,7 +4,7 @@ import path from 'node:path';
 
 import { TABLES, CREATE_STATEMENTS } from './db.js';
 
-const SAFE_BACKUP_NAME = /^zonal-hub-[0-9]{8}T[0-9]{6}Z(?:-[0-9]+)?\.sql$/;
+const SAFE_BACKUP_NAME = /^zonal-hub-([0-9]{8}T[0-9]{6}Z)(?:-([0-9]+))?\.sql$/;
 
 function quoteIdentifier(name) {
   return `\`${String(name).replace(/`/g, '``')}\``;
@@ -116,7 +116,13 @@ export async function listBackups(dir) {
       createdAt: stat.mtime.toISOString(),
     });
   }
-  return files.sort((a, b) => b.name.localeCompare(a.name));
+  return files.sort((a, b) => {
+    const left = SAFE_BACKUP_NAME.exec(a.name);
+    const right = SAFE_BACKUP_NAME.exec(b.name);
+    const stampOrder = (right?.[1] || '').localeCompare(left?.[1] || '');
+    if (stampOrder !== 0) return stampOrder;
+    return Number(right?.[2] || 0) - Number(left?.[2] || 0);
+  });
 }
 
 export async function pruneBackups(dir, keep = 30) {

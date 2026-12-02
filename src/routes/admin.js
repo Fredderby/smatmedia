@@ -48,7 +48,9 @@ function normaliseType(raw, { allowCsv = false } = {}) {
  */
 export function adminRouter({ pool, auth, config }) {
   const router = Router();
-  const isProduction = config && config.nodeEnv === 'production';
+  const cookieSecure = typeof config?.cookieSecure === 'boolean'
+    ? config.cookieSecure
+    : config?.nodeEnv === 'production';
 
   function sessionFromRequest(req) {
     return auth.getSession(readCookie(req, SESSION_COOKIE));
@@ -94,8 +96,8 @@ export function adminRouter({ pool, auth, config }) {
     res.cookie(SESSION_COOKIE, token, {
       httpOnly: true,
       sameSite: 'strict',
-      // Only mark the cookie Secure when this request is HTTPS. Docker/local HTTP on :3004 must still log in.
-      secure: isProduction && req.secure,
+      // Explicit COOKIE_SECURE keeps Docker HTTP working while HTTPS deployments stay secure.
+      secure: cookieSecure,
       path: '/',
       maxAge: Math.max(0, expiresAt - Date.now()),
     });

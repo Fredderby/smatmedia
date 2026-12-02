@@ -116,6 +116,32 @@ test('login rejects wrong credentials and accepts the configured pair', async ()
   assert.ok(cookie.startsWith('zh_session='));
 });
 
+test('session cookie Secure attribute follows explicit config', async () => {
+  for (const cookieSecure of [true, false]) {
+    const app = createApp({
+      pool,
+      auth,
+      config: { ...cfg, nodeEnv: 'production', cookieSecure },
+    });
+    const s = await new Promise((resolve) => {
+      const instance = app.listen(0, '127.0.0.1', () => resolve(instance));
+    });
+    const b = `http://127.0.0.1:${s.address().port}`;
+    try {
+      const res = await fetch(b + '/admin/api/login', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ username: 'testadmin', password: 'testpass' }),
+      });
+      assert.equal(res.status, 200);
+      const setCookie = res.headers.get('set-cookie') || '';
+      assert.equal(setCookie.includes('Secure'), cookieSecure, `cookieSecure=${cookieSecure}`);
+    } finally {
+      await new Promise((resolve) => s.close(resolve));
+    }
+  }
+});
+
 test('session and overview require and accept the cookie', async () => {
   const noCookie = await request('/admin/api/overview');
   assert.equal(noCookie.status, 401);

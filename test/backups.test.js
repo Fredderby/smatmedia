@@ -118,6 +118,20 @@ test('prunes oldest backups and keeps the newest', async () => {
   ]);
 });
 
+test('orders same-second backups so retention keeps the newest', async () => {
+  const dir = tempDir();
+  const older = 'zonal-hub-20261202T143000Z.sql';
+  const newer = 'zonal-hub-20261202T143000Z-1.sql';
+  fs.writeFileSync(path.join(dir, older), '-- older\n');
+  fs.writeFileSync(path.join(dir, newer), '-- newer\n');
+
+  const names = (await listBackups(dir)).map((file) => file.name);
+  assert.deepEqual(names, [newer, older]);
+
+  await pruneBackups(dir, 1);
+  assert.deepEqual(fs.readdirSync(dir).sort(), [newer]);
+});
+
 test('scheduler creates one startup backup for today and stops', async () => {
   const dir = tempDir();
   const scheduler = startBackupScheduler({

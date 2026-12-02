@@ -38,6 +38,7 @@ npm test
 | `DB_NAME` | `smatmedia` | database; must exist |
 | `PORT` | `3000` | local web server port; Docker overrides this to `3004` |
 | `NODE_ENV` | `development` | |
+| `COOKIE_SECURE` | `true` in production | set `false` only for plain-HTTP local Docker; `true` behind HTTPS |
 | `ADMIN_USER` | *(empty)* | admin dashboard username |
 | `ADMIN_PASSWORD` | *(empty)* | admin dashboard password **secret** |
 | `SECRET_KEY` | *(empty)* | reserved deployment secret; never logged |
@@ -60,6 +61,8 @@ docker compose down
 Compose starts the app on **3004** and a MySQL 8 service behind it. The app container sets `PORT=3004` and `DB_HOST=db`; `.env` supplies the database password and admin credentials. MySQL data and SQL backups use named volumes, so `docker compose down` (without `-v`) keeps them.
 
 The bundled MySQL service uses `DB_USER=root` inside Compose. To point the app at an external MySQL server, run it directly with `npm start` and your own `DB_*` values.
+
+Compose defaults `COOKIE_SECURE=false` because the container serves plain HTTP on `:3004`. If you put HTTPS in front of it, set `COOKIE_SECURE=true` in `.env` so the admin session cookie is marked `Secure`.
 
 ## Scripts
 
