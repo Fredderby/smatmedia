@@ -181,6 +181,42 @@ test('invalid types are rejected', async () => {
   assert.equal(invalid.status, 400);
 });
 
+test('DELETE removes a submission and its identity registry entry; CSRF is required', async () => {
+  const seed = {
+    member_type: 'media',
+    name: 'Admin Delete Tester',
+    country: 'Ghana',
+    region: 'Ashanti',
+    city: 'Kumasi',
+    phone: '233241111111',
+    email: 'admin.delete.test@example.test',
+    skills: ['Video Editing'],
+    languages: [],
+  };
+  const key = identityKey({ name: formatName(seed.name), email: seed.email, phone: seed.phone });
+  await pool.execute(`DELETE FROM \`${TABLES.media}\` WHERE email = ?`, [seed.email]);
+  await pool.execute(`DELETE FROM \`${TABLES.registry}\` WHERE identity_key = ?`, [key]);
+  const created = await insertMember(pool, seed);
+  const cookie = await login();
+  const blocked = await request(`/admin/api/submissions/media/${created.id}`, { method: 'DELETE', cookie });
+  assert.equal(blocked.status, 403);
+
+  const deleted = await request(`/admin/api/submissions/media/${created.id}`, {
+    method: 'DELETE',
+    cookie,
+    headers: { 'x-requested-with': 'XMLHttpRequest' },
+  });
+  assert.equal(deleted.status, 200, deleted.text);
+  assert.equal(deleted.json.ok, true);
+
+  const [[memberCount]] = await pool.execute(`SELECT COUNT(*) AS c FROM \`${TABLES.media}\` WHERE id = ?`, [created.id]);
+  const [[registryCount]] = await pool.execute(
+    `SELECT COUNT(*) AS c FROM \`${TABLES.registry}\` WHERE member_type = 'media' AND member_id = ?`, [created.id],
+  );
+  assert.equal(Number(memberCount.c), 0);
+  assert.equal(Number(registryCount.c), 0);
+});
+
 test('state-changing calls require the CSRF header', async () => {
   const cookie = await login();
   const blocked = await request('/admin/api/logout', { method: 'POST', cookie });

@@ -184,7 +184,8 @@ button { cursor: pointer; }
 
 .admin-primary,
 .admin-ghost,
-.admin-quiet-link {
+.admin-quiet-link,
+.admin-danger {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -204,7 +205,25 @@ button { cursor: pointer; }
 }
 .admin-primary:hover { background: var(--color-accent-strong); transform: translateY(-1px); }
 .admin-primary:disabled { opacity: 0.6; cursor: wait; transform: none; }
-.admin-primary svg, .admin-ghost svg, .admin-quiet-link svg { width: 17px; height: 17px; }
+.admin-primary svg, .admin-ghost svg, .admin-quiet-link svg, .admin-danger svg { width: 17px; height: 17px; }
+
+.admin-danger {
+  align-items: center;
+  justify-content: center;
+  border: var(--rule-hair) solid var(--color-danger);
+  border-radius: var(--radius-md);
+  padding: 9px 13px;
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+.admin-danger:hover { background: var(--color-danger-soft); }
+.admin-danger:focus-visible { outline: 2px solid var(--color-danger); outline-offset: 2px; }
+.admin-danger:active { transform: translateY(1px); }
+.admin-danger:disabled { opacity: 0.55; cursor: wait; transform: none; }
+
+.admin-table .actions { min-width: 104px; text-align: right; white-space: nowrap; }
 .admin-primary.compact, .admin-ghost.compact { padding: 9px 12px; font-size: var(--text-sm); }
 
 .admin-ghost {

@@ -10,7 +10,9 @@
 
   async function api(path, options = {}) {
     const headers = { ...(options.headers || {}) };
+    const method = String(options.method || 'GET').toUpperCase();
     if (options.body && !headers['content-type']) headers['content-type'] = 'application/json';
+    if (method !== 'GET' && method !== 'HEAD') headers['x-requested-with'] = 'XMLHttpRequest';
     const response = await fetch(path, { credentials: 'same-origin', ...options, headers });
     const type = response.headers.get('content-type') || '';
     let data = null;
@@ -273,21 +275,41 @@
       if (!tbody) return;
       tbody.replaceChildren();
       const rows = Array.isArray(data.rows) ? data.rows : [];
-      const columns = 8;
+      const columns = 9;
       if (rows.length === 0) {
         tableEmpty(tbody, columns, 'No matching submissions.');
       } else {
         for (const row of rows) {
           const list = type === 'media' ? row.skills : row.languages;
           const tr = document.createElement('tr');
+          const actions = document.createElement('td');
+          actions.className = 'actions';
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'admin-danger';
+          remove.textContent = 'Delete';
+          remove.setAttribute('aria-label', `Delete ${row.name || 'this entry'}`);
+          remove.addEventListener('click', async () => {
+            if (!window.confirm(`Delete ${row.name || 'this entry'}? This cannot be undone.`)) return;
+            remove.disabled = true;
+            try {
+              await api(`/admin/api/submissions/${encodeURIComponent(type)}/${encodeURIComponent(row.id)}`, { method: 'DELETE' });
+              await loadTab(type);
+            } catch {
+              remove.disabled = false;
+              if (meta) meta.textContent = 'Could not delete entry. Check server logs.';
+            }
+          });
+          actions.append(remove);
           tr.append(
             cell(row.name, 'cell-strong'), cell(row.country), cell(row.region), cell(row.city),
             cell(row.phone), cell(row.email), cell(Array.isArray(list) ? list.join(', ') : ''),
-            cell(formatDate(row.created_at)),
+            cell(formatDate(row.created_at)), actions,
           );
           tbody.append(tr);
         }
       }
+      icons();
       const total = Number(data.total) || 0;
       const page = Number(data.page) || 1;
       const pageSize = Number(data.pageSize) || 25;

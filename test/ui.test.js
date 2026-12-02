@@ -392,23 +392,55 @@ test('skills group is framed without overflowing small screens', async (t) => {
   }
 });
 
-test('public form has no admin link and footer names the ministry', async (t) => {
+test('Ghana +233245517660 is submitted with plus and country code', async (t) => {
+  if (!browserReady) return t.skip('Chrome/Edge not found');
+  await setViewport(375);
+  await navigate('/');
+  await evaluate(`(() => {
+    const panel = document.querySelector('#panel-media');
+    const set = (id, value) => { document.getElementById(id).value = value; };
+    set('media-name', 'Kwame Mensah');
+    set('media-country', 'Ghana');
+    set('media-region', 'Ashanti');
+    set('media-city', 'Kumasi');
+    set('media-phone', '+233245517660');
+    set('media-email', 'kwame@example.com');
+    panel.querySelector('input[name="skills"]').checked = true;
+    window.fetch = async (url, init) => {
+      window.__payload = JSON.parse(init.body);
+      return { ok: true, status: 201, json: async () => ({ ok: true }) };
+    };
+    document.querySelector('#membership').requestSubmit();
+  })()`);
+  await sleep(300);
+  const phone = await evaluate('window.__payload && window.__payload.phone');
+  assert.equal(phone, '+233245517660');
+});
+
+test('admin is in the footer, not the form, and footer names the ministry', async (t) => {
   if (!browserReady) return t.skip('Chrome/Edge not found');
   for (const width of [320, 375, 414, 768]) {
     await setViewport(width);
     await navigate('/');
     const metrics = await evaluate(`(() => {
+      const form = document.querySelector('#membership');
       const footer = document.querySelector('footer.site-footer');
+      const footerAdmin = footer ? footer.querySelector('.admin-link') : null;
+      const footerNote = footer ? footer.querySelector('.site-footer-note') : null;
       return {
-        hasAdminEntry: Boolean(document.querySelector('.admin-entry')),
-        hasAdminLink: Boolean(document.querySelector('.admin-link')),
-        footerText: footer ? footer.textContent.replace(/\\s+/g, ' ').trim() : '',
+        hasAdminInForm: Boolean(form && form.querySelector('.admin-entry, .admin-link')),
+        hasAdminInFooter: Boolean(footerAdmin),
+        footerAdminText: footerAdmin ? footerAdmin.textContent.trim() : '',
+        footerAdminHref: footerAdmin ? footerAdmin.getAttribute('href') : '',
+        footerNote: footerNote ? footerNote.textContent.replace(/\\s+/g, ' ').trim() : '',
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     })()`);
-    assert.equal(metrics.hasAdminEntry, false, 'Admin entry is still in the form');
-    assert.equal(metrics.hasAdminLink, false, 'Admin link is still in the form');
-    assert.equal(metrics.footerText, 'Deeper Christian Life Ministry, Ghana Zone');
+    assert.equal(metrics.hasAdminInForm, false, 'Admin entry is still in the form');
+    assert.equal(metrics.hasAdminInFooter, true, 'Admin link is not in the footer note area');
+    assert.equal(metrics.footerAdminText, 'Admin');
+    assert.equal(metrics.footerAdminHref, '/admin');
+    assert.equal(metrics.footerNote, 'Deeper Christian Life Ministry, Ghana Zone');
     assert.ok(metrics.overflow <= 1, `Page overflows by ${metrics.overflow}px at ${width}px`);
   }
 });

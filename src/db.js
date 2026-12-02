@@ -184,6 +184,40 @@ export async function insertMember(pool, value) {
   }
 }
 
+/**
+ * Remove one admin submission and its shared deduplication identity atomically.
+ * @param {import('mysql2/promise').Pool} pool
+ * @param {'media'|'interpreters'} memberType
+ * @param {number} id
+ * @returns {Promise<boolean>} true when a member was removed
+ */
+export async function deleteMember(pool, memberType, id) {
+  const table = tableFor(memberType);
+  const numericId = Number(id);
+  if (!Number.isSafeInteger(numericId) || numericId < 1) return false;
+
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    const [result] = await connection.execute(`DELETE FROM \`${table}\` WHERE id = ?`, [numericId]);
+    if (Number(result.affectedRows) === 0) {
+      await connection.rollback();
+      return false;
+    }
+    await connection.execute(
+      `DELETE FROM \`${TABLES.registry}\` WHERE member_type = ? AND member_id = ?`,
+      [memberType, numericId],
+    );
+    await connection.commit();
+    return true;
+  } catch (err) {
+    try { await connection.rollback(); } catch { /* ignore rollback failure */ }
+    throw err;
+  } finally {
+    connection.release();
+  }
+}
+
 export async function recordDuplicateAttempt(pool, { member_type, identity_key, country }) {
   const [result] = await pool.execute(
     `INSERT INTO \`${TABLES.duplicateAttempts}\` (\`member_type\`,\`identity_key\`,\`country\`) VALUES (?,?,?)`,

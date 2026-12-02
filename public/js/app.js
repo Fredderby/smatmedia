@@ -87,6 +87,10 @@ function canonicalPhone(raw) {
   return body;
 }
 
+function canonicalPhoneForSubmit(raw) {
+  return `+${canonicalPhone(raw)}`;
+}
+
 function validatePanel(panel) {
   const errors = {};
   const get = (n) => (fieldEl(panel, n)?.value ?? '').trim();
@@ -311,7 +315,7 @@ form.addEventListener('submit', async (e) => {
     country: get('country'),
     region: get('region'),
     city: get('city'),
-    phone: canonicalPhone(fieldEl(panel, 'phone')?.value ?? ''),
+    phone: canonicalPhoneForSubmit(fieldEl(panel, 'phone')?.value ?? ''),
     email: get('email').toLowerCase(),
   };
   if (activeType === 'media') {

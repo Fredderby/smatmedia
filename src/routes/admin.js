@@ -8,6 +8,7 @@ import { getOverview, getBreakdown, searchMembers, toCsv } from '../analytics.js
 import { SESSION_COOKIE } from '../auth.js';
 import { createBackup, listBackups, readBackup } from '../backups.js';
 import { maskPhone } from '../format.js';
+import { deleteMember } from '../db.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const VIEWS_DIR = path.join(__dirname, '..', '..', 'views');
@@ -166,6 +167,20 @@ export function adminRouter({ pool, auth, config }) {
     if (!type) return res.status(400).json({ ok: false, error: 'invalid_type' });
     const breakdown = await getBreakdown(pool, type);
     return res.status(200).json({ ok: true, ...breakdown, recent: maskRows(breakdown.recent) });
+  });
+
+  router.delete('/api/submissions/:type/:id', async (req, res, next) => {
+    const type = normaliseType(req.params.type);
+    if (!type) return res.status(400).json({ ok: false, error: 'invalid_type' });
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ ok: false, error: 'invalid_id' });
+    try {
+      const deleted = await deleteMember(pool, type, id);
+      if (!deleted) return res.status(404).json({ ok: false, error: 'not_found' });
+      return res.status(200).json({ ok: true, type, id });
+    } catch (err) {
+      return next(err);
+    }
   });
 
   router.get('/api/submissions/:type', async (req, res) => {
