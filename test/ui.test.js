@@ -392,33 +392,23 @@ test('skills group is framed without overflowing small screens', async (t) => {
   }
 });
 
-test('public admin link sits just below the form at every width', async (t) => {
+test('public form has no admin link and footer names the ministry', async (t) => {
   if (!browserReady) return t.skip('Chrome/Edge not found');
   for (const width of [320, 375, 414, 768]) {
     await setViewport(width);
     await navigate('/');
     const metrics = await evaluate(`(() => {
-      const form = document.querySelector('#membership');
-      const link = document.querySelector('.admin-link');
-      const formRect = form.getBoundingClientRect();
-      const linkRect = link ? link.getBoundingClientRect() : null;
-      const style = link ? getComputedStyle(link) : null;
+      const footer = document.querySelector('footer.site-footer');
       return {
-        exists: Boolean(link),
-        text: link ? link.textContent.trim() : '',
-        href: link ? link.getAttribute('href') : '',
-        inFooter: link ? Boolean(link.closest('footer')) : false,
-        gap: linkRect ? linkRect.top - formRect.bottom : Infinity,
-        fontSize: style ? parseFloat(style.fontSize) : Infinity,
+        hasAdminEntry: Boolean(document.querySelector('.admin-entry')),
+        hasAdminLink: Boolean(document.querySelector('.admin-link')),
+        footerText: footer ? footer.textContent.replace(/\\s+/g, ' ').trim() : '',
         overflow: document.documentElement.scrollWidth - window.innerWidth,
       };
     })()`);
-    assert.equal(metrics.exists, true, 'Admin link is missing');
-    assert.equal(metrics.text, 'Admin');
-    assert.equal(metrics.href, '/admin');
-    assert.equal(metrics.inFooter, false, 'Admin link must not live in the footer');
-    assert.ok(metrics.gap >= -0.5 && metrics.gap <= 32, `Admin link gap is ${metrics.gap}px at ${width}px`);
-    assert.ok(metrics.fontSize <= 13, `Admin link font is ${metrics.fontSize}px at ${width}px`);
+    assert.equal(metrics.hasAdminEntry, false, 'Admin entry is still in the form');
+    assert.equal(metrics.hasAdminLink, false, 'Admin link is still in the form');
+    assert.equal(metrics.footerText, 'Deeper Christian Life Ministry, Ghana Zone');
     assert.ok(metrics.overflow <= 1, `Page overflows by ${metrics.overflow}px at ${width}px`);
   }
 });

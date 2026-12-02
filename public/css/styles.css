@@ -605,21 +605,6 @@ legend { padding: 0; margin-bottom: var(--space-2xs); }
 @keyframes panel-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
 .status-panel[hidden] { display: none; }
 
-.admin-entry { margin: var(--space-sm) 0 0; text-align: center; line-height: 1; }
-.admin-link {
-  display: inline-block;
-  padding: 4px 6px;
-  border-radius: var(--radius-xs, 6px);
-  color: var(--color-ink-subtle);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  transition: color var(--transition-fast), background var(--transition-fast);
-}
-.admin-link:hover { color: var(--color-logo-navy); background: var(--color-surface-3); }
-.admin-link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; color: var(--color-logo-navy); }
-
 /* ==========================================================================
    Footer
    ========================================================================== */
