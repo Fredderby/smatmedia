@@ -26,6 +26,8 @@ services:
         condition: service_healthy
     volumes:
       - backup_data:/app/backups
+    networks:
+      - smatmedia_net
 
   db:
     image: mysql:8.0
@@ -43,7 +45,13 @@ services:
       timeout: 5s
       retries: 12
       start_period: 30s
+    networks:
+      - smatmedia_net
 
 volumes:
   db_data:
   backup_data:
+
+networks:
+  smatmedia_net:
+    driver: bridge

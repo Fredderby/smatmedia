@@ -14,6 +14,52 @@ import { membersRouter } from './routes/members.js';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, '..', 'public');
 
+const TRANSIENT_DB_ERRORS = new Set([
+  'EAI_AGAIN',
+  'ENOTFOUND',
+  'ECONNREFUSED',
+  'ECONNRESET',
+  'EPIPE',
+  'ETIMEDOUT',
+  'PROTOCOL_CONNECTION_LOST',
+  'ER_CON_COUNT_ERROR',
+  'ER_SERVER_SHUTDOWN',
+]);
+
+function isTransientDbError(err) {
+  return Boolean(err && TRANSIENT_DB_ERRORS.has(err.code));
+}
+
+function defaultSleep(ms) {
+  return new Promise((resolve) => { setTimeout(resolve, ms); });
+}
+
+/**
+ * Wait for MySQL DNS/connectivity before opening the HTTP listener.
+ * No credentials or connection details are logged.
+ */
+export async function waitForDatabase(pool, {
+  attempts = 30,
+  delayMs = 2000,
+  schemaCheck = ensureSchema,
+  sleep = defaultSleep,
+} = {}) {
+  const totalAttempts = Math.max(1, attempts);
+  const retryDelayMs = Math.max(0, delayMs);
+  for (let attempt = 1; attempt <= totalAttempts; attempt += 1) {
+    try {
+      await schemaCheck(pool);
+      return;
+    } catch (err) {
+      if (attempt >= totalAttempts || !isTransientDbError(err)) throw err;
+      console.error(
+        `[server] database not ready (${err.code}); retry ${attempt}/${totalAttempts}`,
+      );
+      await sleep(retryDelayMs);
+    }
+  }
+}
+
 /** Create an Express app bound to an existing mysql2 pool. */
 export function createApp({ pool, auth: providedAuth, config = loadConfig() }) {
   const app = express();
@@ -52,7 +98,7 @@ export async function start() {
   const config = loadConfig();
   const pool = createPool(config.db);
 
-  await ensureSchema(pool);
+  await waitForDatabase(pool);
 
   const auth = createAuth(config.admin);
   const app = createApp({ pool, auth, config });
