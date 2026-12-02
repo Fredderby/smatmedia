@@ -441,6 +441,35 @@ test('admin login page fits small screens and exposes credentials', async (t) =>
   }
 });
 
+test('admin login uses one premium card and no blue UI accents', async (t) => {
+  if (!browserReady) return t.skip('Chrome/Edge not found');
+  await setViewport(375);
+  await navigate('/admin/login');
+  const metrics = await evaluate(`(() => {
+    const css = (el, prop) => el ? getComputedStyle(el).getPropertyValue(prop).trim() : '';
+    const card = document.querySelector('.login-card');
+    const submit = document.querySelector('#admin-login-btn');
+    const kicker = document.querySelector('.login-kicker');
+    const foot = document.querySelector('.login-foot a');
+    return {
+      cardCount: document.querySelectorAll('.login-card').length,
+      hasBrandPanel: Boolean(document.querySelector('.login-brand')),
+      bodyBackgroundImage: css(document.body, 'background-image'),
+      submitBackground: css(submit, 'background-color'),
+      kickerColor: css(kicker, 'color'),
+      footColor: css(foot, 'color'),
+      cardBorderColor: css(card, 'border-top-color'),
+    };
+  })()`);
+  assert.equal(metrics.cardCount, 1);
+  assert.equal(metrics.hasBrandPanel, false);
+  assert.equal(metrics.bodyBackgroundImage, 'none');
+  assert.notEqual(metrics.submitBackground, 'rgb(42, 59, 87)', 'submit still uses navy accent');
+  assert.notEqual(metrics.kickerColor, 'rgb(71, 85, 124)', 'kicker still uses slate accent');
+  assert.notEqual(metrics.footColor, 'rgb(71, 85, 124)', 'footer link still uses slate accent');
+  assert.notEqual(metrics.cardBorderColor, 'rgb(42, 59, 87)', 'card still uses navy border');
+});
+
 test('admin login reaches a dashboard with four tabs', async (t) => {
   if (!browserReady) return t.skip('Chrome/Edge not found');
   await setViewport(768);
